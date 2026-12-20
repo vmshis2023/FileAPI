@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>VMS.FileApi</RootNamespace>
+    <AssemblyName>VMS.FileApi</AssemblyName>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Lấy chú thích /// trong code làm mô tả trên trang Swagger -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Cho phép chạy dạng Windows Service (ngoài cách dựng trên IIS) -->
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.0" />
+    <!-- Trang /swagger để thử API (cùng phiên bản với BE web tra cứu) -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
+  </ItemGroup>
+
+</Project>
