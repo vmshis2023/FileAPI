@@ -87,3 +87,13 @@ Trong `appsettings.json` của web tra cứu (`KetQuaCls:KhoFile`):
   và chỉ dùng khoá, không dùng `IpChoPhep`.
 - Không ghi khoá thật vào mã nguồn hay kho git. Đặt khoá trong `appsettings.Production.json` trên máy chủ, hoặc biến môi trường
   `FileApi__Khoa__0__Khoa`.
+
+## Log
+
+Mỗi ngày một file `logs/fileapi-yyyy-MM-dd.log` cạnh chương trình, giữ 30 ngày. Lỗi ghi / đọc file có kèm lỗi gốc của Windows.
+Tài khoản chạy chương trình (App Pool IIS / Windows Service) phải có quyền ghi vào thư mục `logs`; không có quyền thì API vẫn chạy nhưng không có log.
+Đổi thư mục hoặc số ngày giữ (0 = giữ mãi) trong `appsettings.json`:
+
+```json
+"Logging": { "File": { "ThuMuc": "logs", "SoNgayGiu": 30 } }
+```

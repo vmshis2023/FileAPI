@@ -9,6 +9,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Chạy được cả 3 cách: dòng lệnh, IIS, Windows Service (sc create ...)
 builder.Host.UseWindowsService(o => o.ServiceName = "VMS.FileApi");
 
+// Log ra file theo ngày (logs/fileapi-yyyy-MM-dd.log), ngoài console / Event Viewer mặc định
+builder.Services.AddSingleton<ILoggerProvider, LogTheoNgayProvider>();
+
 builder.Services.Configure<FileApiOptions>(builder.Configuration.GetSection(FileApiOptions.SectionName));
 var cauHinh = builder.Configuration.GetSection(FileApiOptions.SectionName).Get<FileApiOptions>() ?? new FileApiOptions();
 
